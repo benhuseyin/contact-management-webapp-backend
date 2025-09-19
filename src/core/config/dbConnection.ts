@@ -1,14 +1,14 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const connectDb = async () => {
-    try{
-        const connect = await mongoose.connect(process.env.CONNECTION_STRING);
+    try {
+        const connect = await mongoose.connect(process.env.CONNECTION_STRING as string);
 
         console.log("Database connected: ", connect.connection.host, connect.connection.name)
-    }catch(err){
+    } catch (err) {
         console.log(err);
         process.exit(1);
     }
 }
 
-module.exports = connectDb;
+export default connectDb;
