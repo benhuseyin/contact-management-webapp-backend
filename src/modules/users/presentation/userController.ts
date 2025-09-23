@@ -18,10 +18,16 @@ const registerUser = asyncHandler(async (req: Request<RegisterRequestBody>, res:
     }
 
     const userAvailable = await User.findOne({ email });
+    const isUsernameTaken = await User.findOne({ username });
 
     if (userAvailable) {
         res.status(400);
         throw new Error("User already registered!");
+    }
+
+    if (isUsernameTaken) {
+        res.status(400);
+        throw new Error("User name already taken!");
     }
 
     //Hash Password

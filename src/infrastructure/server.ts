@@ -4,6 +4,8 @@ import errorHandler from "../core/middleware/errorHandler";
 import connectDb from "../core/config/dbConnection";
 import contactRoutes from "../modules/contacts/presentation/contactRoutes";
 import userRoutes from "../modules/users/presentation/userRoutes";
+import cors from "cors";
+
 
 
 // Ortam değişkenlerini yükle
@@ -23,6 +25,11 @@ app.use(express.json());
 // Route'ları ekle
 app.use("/api/contacts", contactRoutes);
 app.use("/api/users", userRoutes);
+
+app.use(cors({
+    origin: "http://localhost:5173", // frontend’in URL’si
+    credentials: true,              // cookie veya auth header kullanıyorsan
+}));
 
 // Global hata yakalayıcı middleware
 app.use(errorHandler);

@@ -1,20 +1,21 @@
 const mongoose = require("mongoose");
 
 const userSchema = mongoose.Schema({
-    username:{
+    username: {
         type: String,
         required: [true, "Please add the user name"],
+        unique: [true, "User name already taken"],
     },
-    email:{
+    email: {
         type: String,
         required: [true, "Please add the user email address"],
-        unique:[true, "Email address already taken"],
+        unique: [true, "Email address already taken"],
     },
-    password:{
+    password: {
         type: String,
-        required:[true, "Please add the user password"]
+        required: [true, "Please add the user password"]
     }
-},{
+}, {
     timestamps: true,
 })
 
